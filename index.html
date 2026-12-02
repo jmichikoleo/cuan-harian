@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<meta name="robots" content="noindex,nofollow">
+<!-- Fictional blog made as a prop for a short film. -->
+<title>Cuan Harian</title>
+<style>
+:root{--ink:#1d1d1f;--mute:#6b6b70;--line:#e8e8ec;--brand:#0f9d58;--bg:#ffffff;--soft:#f6f6f8;--pink:#ff1f8f;--yel:#ffe600;--dark:#1a0033;--red:#ff1744}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;line-height:1.6;padding-bottom:84px}
+a{color:inherit}
+.wrap{max-width:680px;margin:0 auto;padding:0 16px}
+/* header */
+.hdr{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--line);z-index:5}
+.hdr .wrap{display:flex;align-items:center;justify-content:space-between;height:56px}
+.brand{font-weight:800;font-size:21px;letter-spacing:-.5px;user-select:none;-webkit-user-select:none;cursor:default}
+.brand span{color:var(--brand)}
+.hdr-r{display:flex;align-items:center;gap:10px}
+.lang{display:flex;border:1px solid var(--line);border-radius:99px;overflow:hidden;font-size:12px}
+.lang button{border:0;background:none;padding:5px 9px;font:inherit;font-weight:700;color:var(--mute);cursor:pointer}
+.lang button.on{background:var(--ink);color:#fff}
+.burger{font-size:22px;color:var(--ink)}
+.cats{display:flex;gap:18px;overflow-x:auto;font-size:14px;font-weight:600;color:var(--mute);padding:10px 16px;border-bottom:1px solid var(--line);white-space:nowrap;max-width:680px;margin:0 auto;scrollbar-width:none}
+.cats b{color:var(--ink);border-bottom:2px solid var(--brand);padding-bottom:2px}
+/* ads */
+.ad-lbl{font-size:10px;color:#999;text-transform:uppercase;letter-spacing:1px;margin:18px 0 4px;text-align:center}
+.dd-banner{display:flex;align-items:center;gap:12px;text-decoration:none;background:linear-gradient(110deg,var(--yel),#ff9100 50%,var(--pink));border:3px solid var(--dark);border-radius:14px;padding:12px 14px;color:var(--dark);font-family:"Arial Black",Arial,sans-serif;position:relative;overflow:hidden}
+.dd-banner .em{font-size:34px;animation:bob .9s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-4px) rotate(-6deg)}}
+.dd-banner .tx{flex:1;line-height:1.15}
+.dd-banner .tx small{display:block;font-family:Arial,sans-serif;font-weight:700;font-size:12px}
+.dd-banner .go{background:#00d26a;border:3px solid var(--dark);border-radius:10px;padding:8px 10px;font-size:13px;white-space:nowrap;animation:pulse 1.1s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.07)}}
+.dd-box{display:block;text-decoration:none;text-align:center;background:linear-gradient(160deg,var(--yel),#ff9100 55%,var(--pink));border:4px solid var(--dark);border-radius:20px;padding:20px 16px;color:var(--dark);font-family:"Arial Black",Arial,sans-serif;box-shadow:6px 6px 0 var(--dark)}
+.dd-box .big{font-size:30px;line-height:1.05;color:#fff;text-shadow:3px 3px 0 var(--dark)}
+.dd-box .sub{font-size:16px;margin:8px 0 12px}
+.dd-box .btn{display:inline-block;background:#00d26a;border:3px solid var(--dark);border-radius:14px;padding:12px 22px;font-size:20px;box-shadow:0 5px 0 var(--dark);animation:pulse 1.1s ease-in-out infinite}
+.dd-box .logo{font-size:18px;margin-bottom:6px}
+.other-ad{background:var(--soft);border:1px dashed #ccc;border-radius:10px;height:90px;display:flex;align-items:center;justify-content:center;color:#aaa;font-size:13px}
+/* article */
+.crumb{font-size:12px;color:var(--brand);font-weight:700;text-transform:uppercase;letter-spacing:.5px;margin-top:18px}
+h1{font-size:29px;line-height:1.2;letter-spacing:-.5px;margin:8px 0 10px}
+.meta{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--mute)}
+.meta .av{width:34px;height:34px;border-radius:50%;background:#dff3e8;display:flex;align-items:center;justify-content:center;font-size:18px}
+.hero{margin:18px 0 6px;border-radius:16px;height:190px;background:linear-gradient(135deg,#d7f5e3,#fff3b0);display:flex;align-items:center;justify-content:center;font-size:72px;gap:10px}
+.cap{font-size:12px;color:var(--mute);text-align:center}
+article p{font-size:17px;margin:14px 0}
+article h2{font-size:21px;line-height:1.3;margin:28px 0 6px;letter-spacing:-.3px}
+article h2 .n{display:inline-flex;width:30px;height:30px;border-radius:50%;background:var(--brand);color:#fff;font-size:15px;align-items:center;justify-content:center;margin-right:8px;vertical-align:2px}
+.tip{background:var(--soft);border-left:4px solid var(--brand);border-radius:8px;padding:12px 14px;font-size:15px}
+.share{display:flex;gap:8px;margin:26px 0;font-size:13px;font-weight:700}
+.share span{border:1px solid var(--line);border-radius:99px;padding:7px 14px}
+.related h3{font-size:16px;margin:26px 0 8px}
+.rel{display:flex;gap:12px;padding:12px 0;border-top:1px solid var(--line);font-size:15px;font-weight:600}
+.rel i{flex:none;width:72px;height:56px;border-radius:8px;background:var(--soft);display:flex;align-items:center;justify-content:center;font-style:normal;font-size:26px}
+footer{color:var(--mute);font-size:12px;text-align:center;padding:26px 0 10px;border-top:1px solid var(--line);margin-top:20px}
+/* sticky bottom ad */
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:8;background:#fff;border-top:1px solid var(--line);padding:8px 10px;box-shadow:0 -4px 16px #0001}
+.sticky .in{max-width:680px;margin:0 auto;position:relative}
+.sticky .x{position:absolute;top:-18px;right:0;background:#fff;border:1px solid var(--line);border-radius:6px 6px 0 0;font-size:11px;padding:1px 8px;color:#888;cursor:pointer}
+.sticky .dd-banner{padding:8px 12px}
+.sticky .dd-banner .em{font-size:26px}
+/* pop-up ad */
+.pop{position:fixed;inset:0;background:#000a;z-index:20;display:none;align-items:center;justify-content:center;padding:18px}
+.pop.on{display:flex}
+.pop .card{max-width:400px;width:100%;position:relative;animation:popin .4s cubic-bezier(.2,1.6,.4,1)}
+@keyframes popin{from{transform:scale(.3);opacity:0}}
+.pop .close{position:absolute;top:-12px;right:-6px;width:30px;height:30px;border-radius:50%;background:#fff;border:2px solid var(--dark);font-size:14px;line-height:1;cursor:pointer;z-index:2;color:#555}
+.pop .tag{position:absolute;top:10px;left:12px;font-family:Arial;font-size:10px;background:#0006;color:#fff;padding:2px 6px;border-radius:4px}
+.pop .burst{position:absolute;top:-22px;left:-10px;background:var(--red);color:#fff;width:86px;height:86px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:"Arial Black",Arial;font-size:15px;line-height:1.05;text-align:center;transform:rotate(-14deg);border:4px solid var(--dark);animation:wob 1s ease-in-out infinite}
+@keyframes wob{50%{transform:rotate(6deg) scale(1.08)}}
+.pop .dd-box{padding-top:30px}
+.pop .big{font-size:36px}
+.pop ul{list-style:none;padding:0;margin:0 auto 14px;display:inline-block;text-align:left;font-size:16px}
+</style>
+</head>
+<body>
+
+<header class="hdr"><div class="wrap">
+  <div class="brand" id="brand">Cuan<span>Harian</span></div>
+  <div class="hdr-r"><div class="lang"><button data-lang="id">ID</button><button data-lang="en">EN</button></div><span class="burger">☰</span></div>
+</div></header>
+<nav class="cats" id="cats"></nav>
+
+<div class="wrap">
+  <div class="ad-lbl" data-t="adlbl"></div>
+  <a class="dd-banner" data-ad>
+    <span class="em">💸</span>
+    <span class="tx"><span data-t="ban_h"></span><small data-t="ban_s"></small></span>
+    <span class="go" data-t="ban_go"></span>
+  </a>
+
+  <article id="article"></article>
+
+  <div class="related"><h3 data-t="rel_h"></h3><div id="rel"></div></div>
+  <footer>© <span id="yr"></span> Cuan Harian · <span data-t="foot"></span></footer>
+</div>
+
+<!-- sticky bottom ad -->
+<div class="sticky" id="sticky"><div class="in">
+  <span class="x" id="sticky-x">✕</span>
+  <a class="dd-banner" data-ad>
+    <span class="em">💸</span>
+    <span class="tx"><span data-t="st_h"></span><small data-t="ban_s"></small></span>
+    <span class="go" data-t="ban_go"></span>
+  </a>
+</div></div>
+
+<!-- pop-up ad (appears a few seconds after opening; tap the CuanHarian logo to bring it back) -->
+<div class="pop" id="pop">
+  <div class="card">
+    <button class="close" id="pop-x" aria-label="close">✕</button>
+    <div class="burst" data-t="pop_burst"></div>
+    <a class="dd-box" data-ad>
+      <span class="tag" data-t="adlbl"></span>
+      <div class="logo">💸 DuitDadakan</div>
+      <div class="big" data-t="pop_h"></div>
+      <div class="sub" data-t="pop_s"></div>
+      <ul data-t="pop_pts"></ul><br>
+      <span class="btn" data-t="pop_go"></span>
+    </a>
+  </div>
+</div>
+
+<script>
+// where every DuitDadakan ad leads
+const PINJOL_URL="https://jmichikoleo.github.io/duitdadakan-prop/?from=ad";
+
+const T={
+id:{adlbl:"Iklan",ban_h:"Butuh dana cepat? Cair 5 menit!",ban_s:"DuitDadakan · Tanpa jaminan, cukup KTP",ban_go:"AJUKAN ›",st_h:"Pinjaman cair 5 MENIT 💸",
+pop_burst:"BUNGA<br>0%*",pop_h:"BUTUH DUIT SEKARANG?",pop_s:"Kenapa nunggu gajian? Cair dalam 5 menit!",pop_pts:"<li>✅ Tanpa BI checking</li><li>✅ Cukup KTP doang</li><li>✅ 100% PASTI DISETUJUI</li>",pop_go:"AMBIL SEKARANG 👆",
+rel_h:"Baca juga",foot:"Tips keuangan untuk anak muda",
+cats:["Terbaru","Cuan","Side Hustle","Investasi","Gaya Hidup","Karier"],
+rel:[["💼","10 Side Hustle yang Bisa Dikerjakan dari Kamar"],["📱","Cara Jadi Content Creator Fashion dengan Modal HP"],["🧾","Gaji UMR Tapi Mau Tampil Stylish? Ini Caranya"]]},
+en:{adlbl:"Advertisement",ban_h:"Need cash fast? Money in 5 minutes!",ban_s:"DuitDadakan · No collateral, just your ID",ban_go:"APPLY ›",st_h:"Loans paid out in 5 MINUTES 💸",
+pop_burst:"0%<br>INTEREST*",pop_h:"NEED CASH RIGHT NOW?",pop_s:"Why wait for payday? Get money in 5 minutes!",pop_pts:"<li>✅ No credit check</li><li>✅ Just your ID card</li><li>✅ 100% GUARANTEED APPROVAL</li>",pop_go:"GET IT NOW 👆",
+rel_h:"Read next",foot:"Money tips for young people",
+cats:["Latest","Earn","Side Hustle","Investing","Lifestyle","Career"],
+rel:[["💼","10 Side Hustles You Can Do From Your Bedroom"],["📱","How to Become a Fashion Content Creator With Just a Phone"],["🧾","Minimum Wage but Want to Look Stylish? Here's How"]]}
+};
+
+const AD_ID=`<div class="ad-lbl">Iklan</div><a class="dd-box" data-ad><div class="logo">💸 DuitDadakan</div><div class="big">Uang Tambahan<br>Tanpa Ribet</div><div class="sub">Pinjaman online cair 5 menit. Cukup KTP!</div><span class="btn">PINJAM SEKARANG</span></a>`;
+const AD_EN=`<div class="ad-lbl">Advertisement</div><a class="dd-box" data-ad><div class="logo">💸 DuitDadakan</div><div class="big">Extra Cash<br>No Hassle</div><div class="sub">Online loans paid out in 5 minutes. Just your ID!</div><span class="btn">BORROW NOW</span></a>`;
+const OTHER_AD=lbl=>`<div class="ad-lbl">${lbl}</div><div class="other-ad">${lbl}</div>`;
+
+const ART={
+id:()=>`
+<div class="crumb">Cuan · Side Hustle</div>
+<h1>7 Cara Dapat Uang Cepat di ${YEAR} (Bisa Mulai Hari Ini!)</h1>
+<div class="meta"><span class="av">🧑🏻‍💼</span><span><b style="color:var(--ink)">Tim Cuan Harian</b><br>${DATE} · 5 menit baca</span></div>
+<div class="hero">💰📈🛍️</div><div class="cap">Ilustrasi: banyak cara untuk menambah penghasilan.</div>
+<p>Lagi butuh uang tambahan? Mau beli barang impian tapi gajian masih lama? Tenang, kamu nggak sendirian. Berikut cara-cara yang bisa kamu coba mulai hari ini, dari yang tanpa modal sampai yang butuh sedikit usaha.</p>
+<h2><span class="n">1</span>Jual barang preloved</h2>
+<p>Coba buka lemari kamu. Baju, sepatu, tas, atau gadget yang jarang dipakai bisa dijual lagi di marketplace atau lewat live jualan. Foto yang rapi dan harga yang masuk akal bikin barang cepat laku.</p>
+<h2><span class="n">2</span>Jadi freelancer</h2>
+<p>Bisa desain, nulis, edit video, atau translate? Banyak orang yang butuh jasa kamu. Mulai dari proyek kecil dulu untuk membangun portofolio.</p>
+<h2><span class="n">3</span>Bikin konten dan terima endorse</h2>
+<p>Kalau followers kamu lumayan, brand kecil sering mencari kreator untuk endorse. Kuncinya konsisten upload dan punya ciri khas. Konten fashion dan "outfit of the day" termasuk yang paling banyak ditonton.</p>
+<div class="tip">💡 <b>Tips:</b> Penonton suka hal baru. Variasikan gaya dan barang yang kamu tampilkan supaya konten nggak terasa repetitif.</div>
+${AD_ID}
+<h2><span class="n">4</span>Buka jasa titip (jastip)</h2>
+<p>Sering ke mal atau event? Tawarkan jasa titip ke teman dan followers. Untungnya dari biaya jasa per barang.</p>
+<h2><span class="n">5</span>Jualan makanan dari rumah</h2>
+<p>Camilan, kue, atau minuman kekinian bisa dijual lewat pre-order. Modalnya kecil dan bisa diatur sesuai pesanan.</p>
+${OTHER_AD("Iklan")}
+<h2><span class="n">6</span>Ikut survei dan uji aplikasi</h2>
+<p>Hasilnya memang nggak besar, tapi lumayan untuk mengisi waktu luang. Pastikan platformnya terpercaya.</p>
+<h2><span class="n">7</span>Hati-hati dengan jalan pintas</h2>
+<p>Butuh uang cepat memang bikin panik. Sebelum mengambil pinjaman, baca dulu bunga, denda, dan syaratnya. Jangan sampai cicilan lebih besar dari kemampuan bayar kamu.</p>
+<p>Itulah 7 cara dapat uang cepat yang bisa kamu coba. Mana yang paling cocok buat kamu? Tulis di kolom komentar ya!</p>
+<div class="share"><span>🔗 Bagikan</span><span>💬 128 Komentar</span><span>❤️ 2,4rb</span></div>`,
+en:()=>`
+<div class="crumb">Earn · Side Hustle</div>
+<h1>7 Ways to Make Money Fast in ${YEAR} (Start Today!)</h1>
+<div class="meta"><span class="av">🧑🏻‍💼</span><span><b style="color:var(--ink)">Cuan Harian Team</b><br>${DATE} · 5 min read</span></div>
+<div class="hero">💰📈🛍️</div><div class="cap">Illustration: there are many ways to earn extra income.</div>
+<p>Need some extra money? Want to buy something you've been dreaming of, but payday is still far away? Don't worry, you're not alone. Here are ways you can try starting today, from ones that need no money to ones that take a bit of effort.</p>
+<h2><span class="n">1</span>Sell your preloved items</h2>
+<p>Open your wardrobe. Clothes, shoes, bags or gadgets you rarely use can be resold on a marketplace or through a live-selling stream. Neat photos and fair prices help them sell fast.</p>
+<h2><span class="n">2</span>Become a freelancer</h2>
+<p>Can you design, write, edit videos or translate? Lots of people need those skills. Start with small projects to build your portfolio.</p>
+<h2><span class="n">3</span>Make content and get endorsements</h2>
+<p>If you have a decent following, small brands often look for creators to promote their products. The key is posting consistently and having your own style. Fashion and "outfit of the day" content is among the most watched.</p>
+<div class="tip">💡 <b>Tip:</b> Viewers love something new. Switch up the styles and items you show so your content doesn't feel repetitive.</div>
+${AD_EN}
+<h2><span class="n">4</span>Offer a personal shopping service (jastip)</h2>
+<p>Often at the mall or at events? Offer to buy things for friends and followers, and earn a fee for each item.</p>
+<h2><span class="n">5</span>Sell food from home</h2>
+<p>Snacks, cakes or trendy drinks can be sold by pre-order. It needs little money upfront and you can make only what's ordered.</p>
+${OTHER_AD("Advertisement")}
+<h2><span class="n">6</span>Do surveys and app testing</h2>
+<p>It won't make you rich, but it's fine for filling spare time. Make sure the platform is trustworthy.</p>
+<h2><span class="n">7</span>Be careful with shortcuts</h2>
+<p>Needing money fast can make you panic. Before taking a loan, read the interest, penalties and terms first. Don't let the repayments grow bigger than what you can afford.</p>
+<p>Those are 7 ways to make money fast. Which one suits you best? Tell us in the comments!</p>
+<div class="share"><span>🔗 Share</span><span>💬 128 Comments</span><span>❤️ 2.4K</span></div>`
+};
+
+let lang="id";
+try{lang=localStorage.getItem("ch-lang")||"id"}catch(e){}
+const now=new Date(),YEAR=now.getFullYear();
+let DATE="";
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+function render(){
+  document.documentElement.lang=lang;
+  DATE=now.toLocaleDateString(lang==="id"?"id-ID":"en-GB",{day:"numeric",month:"long",year:"numeric"});
+  $$("[data-t]").forEach(el=>el.innerHTML=T[lang][el.dataset.t]);
+  $$(".lang button").forEach(b=>b.classList.toggle("on",b.dataset.lang===lang));
+  $("#cats").innerHTML=T[lang].cats.map((c,i)=>i===1?`<b>${c}</b>`:`<span>${c}</span>`).join("");
+  $("#article").innerHTML=ART[lang]();
+  $("#rel").innerHTML=T[lang].rel.map(r=>`<div class="rel"><i>${r[0]}</i><span>${r[1]}</span></div>`).join("");
+  $("#yr").textContent=YEAR;
+  $$("[data-ad]").forEach(a=>a.href=PINJOL_URL);
+}
+document.addEventListener("click",e=>{
+  const b=e.target.closest("[data-lang]");
+  if(b){lang=b.dataset.lang;try{localStorage.setItem("ch-lang",lang)}catch(_){}render()}
+});
+const showPop=()=>$("#pop").classList.add("on");
+$("#pop-x").onclick=()=>$("#pop").classList.remove("on");
+$("#pop").addEventListener("click",e=>{if(e.target.id==="pop")$("#pop").classList.remove("on")});
+$("#sticky-x").onclick=()=>$("#sticky").style.display="none";
+$("#brand").onclick=showPop; // hidden trigger for the crew: tap the logo to show the pop-up again
+render();
+setTimeout(showPop,3500);
+</script>
+</body>
+</html>
